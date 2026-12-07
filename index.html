@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>College FAQ Chatbot</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;display:flex;justify-content:center;padding:20px}
+.chat{width:400px;background:white;border-radius:15px;box-shadow:0 0 10px #ccc;overflow:hidden}
+.header{background:#075E54;color:white;padding:15px;text-align:center}
+#box{height:400px;overflow-y:auto;padding:10px}
+.msg{padding:8px 12px;border-radius:10px;margin:5px;max-width:80%}
+.user{background:#DCF8C6;margin-left:auto;text-align:right}
+.bot{background:#eee}
+.input{display:flex;padding:10px}
+input{flex:1;padding:10px;border-radius:20px;border:1px solid #ccc}
+button{padding:10px 15px;margin-left:5px;border:none;background:#075E54;color:white;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="chat">
+<div class="header"><h3>College FAQ Chatbot 🎓</h3></div>
+<div id="box"><div class="msg bot">Hi! College pathi edha venumna kelu. Ex: fees, timing, admission</div></div>
+<div class="input">
+<input id="inp" placeholder="Type here...">
+<button onclick="send()">Send</button>
+</div>
+</div>
+<script>
+function send(){
+  let inp=document.getElementById("inp");
+  let text=inp.value.toLowerCase();
+  if(!text) return;
+  let box=document.getElementById("box");
+  box.innerHTML+=`<div class="msg user">${inp.value}</div>`;
+  let reply="Sorry, idhu pathi theriyala. Office ku contact pannunga.";
+  if(text.includes("fees")) reply="B.Tech fees per year Rs. 50,000. Hostel fees Rs. 30,000.";
+  else if(text.includes("timing")||text.includes("time")) reply="College timing 9:00 AM to 4:30 PM.";
+  else if(text.includes("admission")||text.includes("join")) reply="Admission ku office la direct ah illa website la online apply pannalam.";
+  else if(text.includes("hostel")) reply="Hostel facility iruku. Mess + Room included.";
+  else if(text.includes("hi")||text.includes("hello")) reply="Hello! Epdi help pannalam?";
+  else if(text.includes("course")||text.includes("department")) reply="CSE, ECE, EEE, Mech, Civil departments iruku.";
+  box.innerHTML+=`<div class="msg bot">${reply}</div>`;
+  inp.value="";
+  box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
